@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chanlock"
+version = "1.0.0"
+description = "Channel programmer for WLN C30 ProMax two-way radios"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["pyserial>=3.5"]
+
+[project.scripts]
+chanlock = "chanlock.__main__:main"
+
+[tool.setuptools]
+packages = ["chanlock"]
+
+[tool.setuptools.package-data]
+chanlock = ["factory.bin"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
